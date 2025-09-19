@@ -28,16 +28,18 @@
         /// </summary>
         private void InitializeComponent()
         {
-            TreeNode treeNode7 = new TreeNode("Dashboard");
-            TreeNode treeNode8 = new TreeNode("Project Planning");
-            TreeNode treeNode9 = new TreeNode("Purchases");
-            TreeNode treeNode10 = new TreeNode("Home", new TreeNode[] { treeNode7, treeNode8, treeNode9 });
-            TreeNode treeNode11 = new TreeNode("Add / Edit Users");
-            TreeNode treeNode12 = new TreeNode("Users", new TreeNode[] { treeNode11 });
+            TreeNode treeNode1 = new TreeNode("Dashboard");
+            TreeNode treeNode2 = new TreeNode("Project Planning");
+            TreeNode treeNode3 = new TreeNode("Purchases");
+            TreeNode treeNode4 = new TreeNode("Home", new TreeNode[] { treeNode1, treeNode2, treeNode3 });
+            TreeNode treeNode5 = new TreeNode("Add / Edit Users");
+            TreeNode treeNode6 = new TreeNode("Users", new TreeNode[] { treeNode5 });
             spc = new SplitContainer();
             tv = new TreeView();
+            lblTitle = new Label();
             ((System.ComponentModel.ISupportInitialize)spc).BeginInit();
             spc.Panel1.SuspendLayout();
+            spc.Panel2.SuspendLayout();
             spc.SuspendLayout();
             SuspendLayout();
             // 
@@ -53,6 +55,10 @@
             // 
             spc.Panel1.Controls.Add(tv);
             spc.Panel1MinSize = 200;
+            // 
+            // spc.Panel2
+            // 
+            spc.Panel2.Controls.Add(lblTitle);
             spc.Panel2MinSize = 200;
             spc.Size = new Size(1142, 750);
             spc.SplitterDistance = 284;
@@ -66,21 +72,31 @@
             tv.Location = new Point(0, 0);
             tv.Margin = new Padding(4);
             tv.Name = "tv";
-            treeNode7.Name = "dashboard";
-            treeNode7.Text = "Dashboard";
-            treeNode8.Name = "project";
-            treeNode8.Text = "Project Planning";
-            treeNode9.Name = "purchases";
-            treeNode9.Text = "Purchases";
-            treeNode10.Name = "home";
-            treeNode10.Text = "Home";
-            treeNode11.Name = "manage_users";
-            treeNode11.Text = "Add / Edit Users";
-            treeNode12.Name = "users";
-            treeNode12.Text = "Users";
-            tv.Nodes.AddRange(new TreeNode[] { treeNode10, treeNode12 });
+            treeNode1.Name = "dashboard";
+            treeNode1.Text = "Dashboard";
+            treeNode2.Name = "project";
+            treeNode2.Text = "Project Planning";
+            treeNode3.Name = "purchases";
+            treeNode3.Text = "Purchases";
+            treeNode4.Name = "home";
+            treeNode4.Text = "Home";
+            treeNode5.Name = "manage_users";
+            treeNode5.Text = "Add / Edit Users";
+            treeNode6.Name = "users";
+            treeNode6.Text = "Users";
+            tv.Nodes.AddRange(new TreeNode[] { treeNode4, treeNode6 });
             tv.Size = new Size(284, 750);
             tv.TabIndex = 0;
+            tv.AfterSelect += tv_AfterSelect;
+            // 
+            // lblTitle
+            // 
+            lblTitle.AutoSize = true;
+            lblTitle.Location = new Point(34, 32);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(63, 25);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "label1";
             // 
             // frmMain
             // 
@@ -93,6 +109,8 @@
             Name = "frmMain";
             Text = "Main";
             spc.Panel1.ResumeLayout(false);
+            spc.Panel2.ResumeLayout(false);
+            spc.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)spc).EndInit();
             spc.ResumeLayout(false);
             ResumeLayout(false);
@@ -102,5 +120,6 @@
 
         private SplitContainer spc;
         private TreeView tv;
+        private Label lblTitle;
     }
 }

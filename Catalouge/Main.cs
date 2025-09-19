@@ -6,5 +6,10 @@ namespace Catalouge
         {
             InitializeComponent();
         }
+
+        private void tv_AfterSelect(object sender, TreeViewEventArgs e)
+        {
+            lblTitle.Text = tv.SelectedNode.Text;
+        }
     }
 }
