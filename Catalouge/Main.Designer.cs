@@ -92,15 +92,15 @@
             // lblTitle
             // 
             lblTitle.AutoSize = true;
-            lblTitle.Location = new Point(34, 32);
+            lblTitle.Location = new Point(3, 9);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(63, 25);
+            lblTitle.Size = new Size(50, 20);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "label1";
             // 
             // frmMain
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1142, 750);
             Controls.Add(spc);
